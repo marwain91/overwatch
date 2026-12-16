@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.8] — 2026-12-16
+
+### Security
+
+- Update the pinned Docker base and both standalone Linux CLI binaries to
+  [Node.js 26.15.0](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases).
+  Check the embedded runtime during release builds.
+- Update cross-spawn to 7.1.2, semver to 7.8.6 and ws to 8.23.3. Use tar
+  8.1.9 for CLI packaging to address archive extraction vulnerabilities.
+- Update the generated infrastructure and reference templates to Traefik
+  3.7.22. Existing deployments need to update the proxy separately.
+- Bind the development server ports to localhost in the Docker examples.
+
 ## [1.11.7] — 2026-11-23
 
 ### Security

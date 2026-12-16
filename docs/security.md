@@ -1,15 +1,17 @@
 # Security
 
-## Security updates (2026-11-18)
+## Security updates (2026-12-16)
 
-- The Docker base and standalone CLI runtime use Node.js 26.13.1. All Docker
+- The Docker base and standalone CLI runtime use Node.js 26.15.0. All Docker
   stages share a pinned digest. Runtime images omit npm and Yarn, including
   their bundled dependencies; use a development container for package tooling.
-- Backend dependencies include Zod 4.6.7 and patched body-parser, Hono,
-  node-server, fast-uri, qs and Undici releases recorded in `package-lock.json`.
-  Partial app updates preserve an omitted image tag instead of applying a
-  creation default. CI audits both backend and UI dependency trees.
-- Infrastructure templates and the compose generator use Traefik 3.7.19.
+- CI audits both backend and UI dependency trees. The scoped tar override
+  keeps CLI builds on 8.1.9 while @yao-pkg/pkg depends on tar 7. Remove it
+  once the packager supports a patched tar release directly. Check that
+  both CLI targets build and start when changing the override.
+- Keep the Vite development server accessible only from localhost. The
+  production image serves static UI assets.
+- Infrastructure templates and the compose generator use Traefik 3.7.22.
   Existing installations must also redeploy their Traefik service; rebuilding
   Overwatch alone does not update the proxy.
 
