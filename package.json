@@ -1,6 +1,6 @@
 {
   "name": "overwatch",
-  "version": "1.11.7",
+  "version": "1.11.8",
   "description": "Universal Multi-Tenant Management Tool",
   "license": "MIT",
   "author": "marwain91",
@@ -29,7 +29,7 @@
     "build": "node scripts/embed-templates.mjs && tsc && node scripts/gen-ui-types.mjs",
     "build:ui": "cd ui && npm ci && npm run build",
     "build:all": "npm run build && cd ui && npm ci && npm run build",
-    "build:cli": "npm run build && pkg dist/cli.js --config package.json --sea --target node26.13.1-linux-x64 --output dist/bin/overwatch-linux-x64 --compress GZip && pkg dist/cli.js --config package.json --sea --target node26.13.1-linux-arm64 --output dist/bin/overwatch-linux-arm64 --compress GZip",
+    "build:cli": "npm run build && pkg dist/cli.js --config package.json --sea --target node26.15.0-linux-x64 --output dist/bin/overwatch-linux-x64 --compress GZip && pkg dist/cli.js --config package.json --sea --target node26.15.0-linux-arm64 --output dist/bin/overwatch-linux-arm64 --compress GZip",
     "start": "node dist/index.js",
     "test": "vitest run",
     "typecheck:test": "tsc -p tsconfig.test.json"
@@ -53,7 +53,7 @@
     "node-cron": "^4.2.1",
     "pg": "^8.21.0",
     "re2js": "^2.10.0",
-    "ws": "^8.23.0",
+    "ws": "^8.23.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -76,6 +76,9 @@
     "protobufjs": "^7.5.9",
     "body-parser": "^2.4.0",
     "fast-uri": "^3.1.9",
-    "undici": "^7.30.1"
+    "undici": "^7.30.1",
+    "@yao-pkg/pkg": {
+      "tar": "8.1.9"
+    }
   }
 }

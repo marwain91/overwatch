@@ -10,7 +10,7 @@ All development runs inside Docker containers. No local Node.js installation req
 # Build and run the backend
 docker build -t overwatch .
 
-docker run -p 3010:3002 \
+docker run -p 127.0.0.1:3010:3002 \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -v $(pwd)/overwatch.yaml:/app/overwatch.yaml:ro \
   -v $(pwd)/data:/app/data \
@@ -31,7 +31,7 @@ cd ui
 docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd)":/app -w /app node:26-alpine npm ci
 
 # Start Vite dev server with HMR
-docker run --rm -u "$(id -u):$(id -g)" -p 5173:5173 \
+docker run --rm -u "$(id -u):$(id -g)" -p 127.0.0.1:5173:5173 \
   -v "$(pwd)":/app -w /app \
   -e API_HOST=host.docker.internal \
   -e API_PORT=3010 \
@@ -67,7 +67,7 @@ docker run -p 3002:3002 \
 ## Building the CLI Binary
 
 The CLI is built with `@yao-pkg/pkg` in SEA mode, embedding stock Node.js
-26.13.1 for Linux x64 and arm64. The exact embedded version is independent
+26.15.0 for Linux x64 and arm64. The exact embedded version is independent
 of the build container; CI verifies the runtime inside the executable.
 
 ```bash
